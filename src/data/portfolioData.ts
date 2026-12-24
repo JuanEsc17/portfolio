@@ -39,6 +39,20 @@ export const portfolioData: PortfolioData = {
       label: 'Email'
     }
   ],
+  about: {
+    heading: 'quien soy.',
+    paragraphs: [
+      'Mi nombre es Juan Escudero, tengo 22 años y vivo en La Plata, Buenos Aires, Argentina.',
+      'Soy un estudiante avanzado de Analista Programador Universitario y de Licenciatura en Informática en la Facultad de Informática de la UNLP (La Plata), y estudiante investigador en el centro LIFIA, donde trabajo con técnicas de Procesamiento de Lenguaje Natural (NLP), IA y LLMs aplicadas a textos semiestructurados.',
+      'Me enfoco en el desarrollo Full Stack de aplicaciones web bien estructuradas, escalables y pensadas para usuarios reales.'
+    ],
+    highlights: [
+      { label: 'Formación', value: 'Analista Programador Universitario - Licenciatura en Informática · UNLP' },
+      { label: 'Investigación', value: 'LIFIA · Requerimientos, NLP, IA & LLMs con Python' },
+      { label: 'Enfoque', value: 'Full Stack · React, Vue, Flask & Node.js' },
+      { label: 'Idiomas', value: 'Español - Nativo · Inglés - B1' }
+    ]
+  },
   skills: [
     { name: 'Python', icon: 'python' },
     { name: 'React', icon: 'react' },

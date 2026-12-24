@@ -45,6 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
   }, [theme]);
 
   const navLinks = [
+    { label: 'SOBRE MÍ', href: '#sobre-mi' },
     { label: 'HABILIDADES', href: '#habilidades' },
     { label: 'PROYECTOS', href: '#proyectos' },
     { label: 'EXPERIENCIA', href: '#experiencia' },
@@ -70,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
         </a>
 
         {/* Links de navegación para desktop */}
-        <nav className="hidden md:flex items-center justify-center flex-1 space-x-5 lg:space-x-8 px-4">
+        <nav className="hidden md:flex items-center justify-center flex-1 space-x-4 lg:space-x-6 px-3">
           {navLinks.map((link) => (
             <a
               key={link.label}

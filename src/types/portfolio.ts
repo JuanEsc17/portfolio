@@ -41,6 +41,17 @@ export interface SocialLink {
   label: string;
 }
 
+export interface AboutHighlight {
+  label: string;
+  value: string;
+}
+
+export interface AboutInfo {
+  heading: string;
+  paragraphs: string[];
+  highlights: AboutHighlight[];
+}
+
 export interface PortfolioData {
   brand: string;
   greeting: string;
@@ -57,6 +68,7 @@ export interface PortfolioData {
     lines: string[];
   };
   socials: SocialLink[];
+  about?: AboutInfo;
   skills: Skill[];
   projects: Project[];
   certifications: Certification[];

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { SkillsBar } from './components/SkillsBar';
+import { AboutSection } from './components/AboutSection';
 import { FeaturedProjects } from './components/FeaturedProjects';
 import { Certifications } from './components/Certifications';
 import { ExperienceSection } from './components/ExperienceSection';
@@ -34,6 +35,9 @@ export function App() {
 
         {/* 3. Franja de Habilidades */}
         <SkillsBar />
+
+        {/* 4. Sección Sobre Mí */}
+        <AboutSection />
 
         {/* 4. Sección Intermedia: Proyectos Destacados (Izq) y Certificaciones (Der) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 border-b-2 border-[color:var(--c-border)] items-stretch">
