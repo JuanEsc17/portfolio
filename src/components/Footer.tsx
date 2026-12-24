@@ -18,23 +18,23 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
   };
 
   return (
-    <footer className="bg-white border-t-2 border-black flex flex-col sm:flex-row items-stretch justify-between">
-      {/* Brand Tag en Verde Lima */}
+    <footer className="bg-[var(--c-surface)] border-t-2 border-[color:var(--c-border)] flex flex-col sm:flex-row items-stretch justify-between transition-colors duration-200">
+      {/* Brand Tag */}
       <a 
         href="#" 
-        className="bg-neo-lime border-b-2 sm:border-b-0 sm:border-r-2 border-black px-4 md:px-6 py-3 flex items-center gap-2 font-mono font-bold text-xs sm:text-sm tracking-wider text-black hover:bg-[#b8eb25] transition-colors"
+        className="bg-[var(--c-surface-2)] border-b-2 sm:border-b-0 sm:border-r-2 border-[color:var(--c-border)] px-4 md:px-6 py-3 flex items-center gap-2 font-mono font-bold text-xs sm:text-sm tracking-wider text-[color:var(--c-text)] hover:bg-[var(--c-surface-3)] transition-colors group"
       >
-        <span>&lt;/&gt;</span>
+        <span className="text-[color:var(--c-accent-text)]">&lt;/&gt;</span>
         <span>{portfolioData.brand}</span>
       </a>
 
       {/* Copyright en Monospace */}
-      <div className="py-3 px-4 flex items-center justify-center text-center font-mono text-[11px] sm:text-xs text-gray-700">
+      <div className="py-3 px-4 flex items-center justify-center text-center font-mono text-[11px] sm:text-xs text-[color:var(--c-muted)]">
         © {new Date().getFullYear()} {portfolioData.brand}. Todos los derechos reservados.
       </div>
 
       {/* Enlaces a Redes Sociales */}
-      <div className="border-t-2 sm:border-t-0 sm:border-l-2 border-black flex items-stretch divide-x-2 divide-black">
+      <div className="border-t-2 sm:border-t-0 sm:border-l-2 border-[color:var(--c-border)] flex items-stretch divide-x-2 divide-[color:var(--c-border)]">
         {portfolioData.socials.map((social) => (
           <a
             key={social.platform}
@@ -43,9 +43,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenContact }) => {
             target={social.platform === 'email' ? undefined : "_blank"}
             rel="noopener noreferrer"
             aria-label={social.label}
-            className="w-11 sm:w-12 h-11 sm:h-12 flex items-center justify-center text-black hover:bg-neo-lime transition-colors"
+            className="w-11 sm:w-12 h-11 sm:h-12 flex items-center justify-center text-[color:var(--c-text)] hover:bg-[var(--c-accent)] hover:text-[color:var(--c-accent-fg)] transition-colors group"
           >
-            {getSocialIcon(social.platform)}
+            <span className="group-hover:-translate-y-0.5 transition-transform duration-200">
+              {getSocialIcon(social.platform)}
+            </span>
           </a>
         ))}
       </div>

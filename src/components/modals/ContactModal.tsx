@@ -164,24 +164,24 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-backdrop-in">
       <div 
-        className="w-full max-w-lg bg-white border-[3px] border-black shadow-neo-xl relative"
+        className="w-full max-w-lg bg-[var(--c-surface)] text-[color:var(--c-text)] border-[3px] border-[color:var(--c-border-strong)] shadow-neo-xl relative animate-modal-in"
         role="dialog"
         aria-modal="true"
         aria-labelledby="contact-modal-title"
       >
         {/* Header estilo retro */}
-        <div className="bg-neo-lime border-b-[3px] border-black p-3.5 flex items-center justify-between">
+        <div className="bg-[var(--c-surface-2)] border-b-[3px] border-[color:var(--c-border)] p-3.5 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="w-3.5 h-3.5 rounded-full bg-black border border-black inline-block"></span>
-            <span id="contact-modal-title" className="font-mono font-bold text-sm uppercase tracking-wider text-black">
+            <span className="w-3.5 h-3.5 rounded-full bg-[var(--c-accent)] border border-stone-950 inline-block"></span>
+            <span id="contact-modal-title" className="font-mono font-bold text-sm uppercase tracking-wider text-[color:var(--c-text)]">
               CONVERSEMOS_
             </span>
           </div>
           <button 
             onClick={handleClose}
-            className="w-8 h-8 bg-white border-2 border-black shadow-neo-sm neo-btn flex items-center justify-center font-bold text-sm"
+            className="w-8 h-8 bg-[var(--c-surface)] text-[color:var(--c-text)] hover:bg-[var(--c-accent)] hover:text-[color:var(--c-accent-fg)] border-2 border-[color:var(--c-border-strong)] hover:border-stone-950 shadow-neo-sm neo-btn flex items-center justify-center font-bold text-sm"
             aria-label="Cerrar modal"
           >
             <X className="w-5 h-5" />
@@ -191,27 +191,27 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
         {/* Cuerpo del modal */}
         <div className="p-6 md:p-8">
           {submitted ? (
-            <div className="py-10 text-center space-y-4">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-neo-lime border-2 border-black shadow-neo">
-                <CheckCircle2 className="w-10 h-10 text-black" />
+            <div className="py-10 text-center space-y-4 animate-pop-in">
+              <div className="inline-flex items-center justify-center w-16 h-16 bg-[var(--c-accent)] border-2 border-stone-950 shadow-neo">
+                <CheckCircle2 className="w-10 h-10 text-[color:var(--c-accent-fg)]" />
               </div>
-              <h3 className="font-bold text-2xl uppercase">¡Mensaje Enviado con Éxito!</h3>
-              <p className="font-mono text-sm text-gray-700">
+              <h3 className="font-bold text-2xl uppercase text-[color:var(--c-text)]">¡Mensaje Enviado con Éxito!</h3>
+              <p className="font-mono text-sm text-[color:var(--c-muted)]">
                 Gracias por escribirme. Tu mensaje ha sido transmitido de forma segura. Te responderé a la brevedad.
               </p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4" noValidate>
               {errorMessage && (
-                <div className="bg-neo-pink border-2 border-black p-3.5 text-xs font-mono font-bold text-black flex items-start gap-2 shadow-neo-sm">
-                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                <div className="bg-[var(--c-error-bg)] border-2 border-[color:var(--c-error-border)] p-3.5 text-xs font-mono font-bold text-[color:var(--c-error-text)] flex items-start gap-2 shadow-neo-sm animate-pop-in">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[color:var(--c-error-icon)]" />
                   <span className="leading-relaxed">{errorMessage}</span>
                 </div>
               )}
 
               {cooldownLeft > 0 && (
-                <div className="bg-neo-yellow border-2 border-black p-3 text-xs font-mono font-bold text-black flex items-center gap-2 shadow-neo-sm">
-                  <Clock className="w-4 h-4 shrink-0" />
+                <div className="bg-[var(--c-accent-soft)] border-2 border-[color:var(--c-accent-text)] p-3 text-xs font-mono font-bold text-[color:var(--c-text)] flex items-center gap-2 shadow-neo-sm">
+                  <Clock className="w-4 h-4 shrink-0 text-[color:var(--c-accent-text)]" />
                   <span>Espera {cooldownLeft}s antes de enviar otro mensaje para prevenir spam.</span>
                 </div>
               )}
@@ -243,8 +243,8 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               </div>
 
               <div>
-                <label htmlFor="contact-name" className="block font-mono text-xs font-bold uppercase mb-1.5 text-black">
-                  Nombre Completo * <span className="text-gray-500 font-normal">({formData.name.length}/{MAX_NAME_LENGTH})</span>
+                <label htmlFor="contact-name" className="block font-mono text-xs font-bold uppercase mb-1.5 text-[color:var(--c-text)]">
+                  Nombre Completo * <span className="text-[color:var(--c-subtle)] font-normal">({formData.name.length}/{MAX_NAME_LENGTH})</span>
                 </label>
                 <input 
                   id="contact-name"
@@ -255,12 +255,12 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                   placeholder="Tu nombre..."
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full border-2 border-black p-3 font-mono text-sm shadow-neo-sm focus:outline-none focus:bg-neo-cream transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full bg-[var(--c-surface-2)] text-[color:var(--c-text)] placeholder:text-[color:var(--c-subtle)] border-2 border-[color:var(--c-border-strong)] p-3 font-mono text-sm shadow-neo-sm focus:outline-none focus:border-[color:var(--c-accent-text)] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                 />
               </div>
 
               <div>
-                <label htmlFor="contact-email" className="block font-mono text-xs font-bold uppercase mb-1.5 text-black">
+                <label htmlFor="contact-email" className="block font-mono text-xs font-bold uppercase mb-1.5 text-[color:var(--c-text)]">
                   Correo Electrónico *
                 </label>
                 <input 
@@ -272,16 +272,16 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                   placeholder="tu@email.com"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full border-2 border-black p-3 font-mono text-sm shadow-neo-sm focus:outline-none focus:bg-neo-cream transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full bg-[var(--c-surface-2)] text-[color:var(--c-text)] placeholder:text-[color:var(--c-subtle)] border-2 border-[color:var(--c-border-strong)] p-3 font-mono text-sm shadow-neo-sm focus:outline-none focus:border-[color:var(--c-accent-text)] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                 />
               </div>
 
               <div>
                 <div className="flex justify-between items-center mb-1.5">
-                  <label htmlFor="contact-message" className="font-mono text-xs font-bold uppercase text-black">
+                  <label htmlFor="contact-message" className="font-mono text-xs font-bold uppercase text-[color:var(--c-text)]">
                     Mensaje o Propuesta *
                   </label>
-                  <span className={`font-mono text-[11px] ${formData.message.length > MAX_MESSAGE_LENGTH - 50 ? 'text-red-600 font-bold' : 'text-gray-500'}`}>
+                  <span className={`font-mono text-[11px] ${formData.message.length > MAX_MESSAGE_LENGTH - 50 ? 'text-[color:var(--c-error-icon)] font-bold' : 'text-[color:var(--c-subtle)]'}`}>
                     {formData.message.length}/{MAX_MESSAGE_LENGTH}
                   </span>
                 </div>
@@ -294,7 +294,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                   placeholder="Cuéntame sobre tu proyecto o idea..."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full border-2 border-black p-3 font-mono text-sm shadow-neo-sm focus:outline-none focus:bg-neo-cream transition-colors resize-none disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full bg-[var(--c-surface-2)] text-[color:var(--c-text)] placeholder:text-[color:var(--c-subtle)] border-2 border-[color:var(--c-border-strong)] p-3 font-mono text-sm shadow-neo-sm focus:outline-none focus:border-[color:var(--c-accent-text)] transition-colors resize-none disabled:opacity-60 disabled:cursor-not-allowed"
                 />
               </div>
 
@@ -303,14 +303,14 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                   type="button"
                   onClick={handleClose}
                   disabled={isLoading}
-                  className="px-5 py-2.5 font-mono text-xs font-bold uppercase border-2 border-black bg-white shadow-neo neo-btn disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-5 py-2.5 font-mono text-xs font-bold uppercase border-2 border-[color:var(--c-border-strong)] hover:border-[color:var(--c-accent)] bg-[var(--c-surface-2)] hover:bg-[var(--c-surface-3)] text-[color:var(--c-text)] shadow-neo neo-btn disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={isLoading || cooldownLeft > 0}
-                  className="px-6 py-2.5 font-mono text-xs font-bold uppercase border-2 border-black bg-neo-purple text-white shadow-neo neo-btn flex items-center gap-2 hover:bg-opacity-95 disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="px-6 py-2.5 font-mono text-xs font-bold uppercase border-2 border-stone-950 bg-[var(--c-accent)] hover:bg-[var(--c-accent-hover)] text-[color:var(--c-accent-fg)] shadow-neo neo-btn flex items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {isLoading ? (
                     <>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
+import { Reveal } from './Reveal';
 
 export const SkillsBar: React.FC = () => {
   // SVGs específicos para cada tecnología técnica
@@ -25,7 +26,7 @@ export const SkillsBar: React.FC = () => {
         );
       case 'typescript':
         return (
-          <div className="w-6 h-6 bg-black text-white font-mono font-bold text-xs flex items-center justify-center rounded-[2px]">
+          <div className="w-6 h-6 bg-[var(--c-text)] text-[color:var(--c-surface)] group-hover:bg-[var(--c-accent)] group-hover:text-[color:var(--c-accent-fg)] font-mono font-bold text-xs flex items-center justify-center rounded-[2px] transition-colors">
             TS
           </div>
         );
@@ -58,35 +59,37 @@ export const SkillsBar: React.FC = () => {
           </svg>
         );
       default:
-        return <div className="w-6 h-6 bg-black text-white rounded-[2px] flex items-center justify-center font-bold text-xs">&lt;/&gt;</div>;
+        return <div className="w-6 h-6 bg-[var(--c-text)] text-[color:var(--c-surface)] rounded-[2px] flex items-center justify-center font-bold text-xs">&lt;/&gt;</div>;
     }
   };
 
   return (
-    <section id="habilidades" className="border-b-2 border-black bg-white flex flex-col md:flex-row items-stretch">
+    <section id="habilidades" className="border-b-2 border-[color:var(--c-border)] bg-[var(--c-surface)] flex flex-col md:flex-row items-stretch transition-colors duration-200">
       {/* Etiqueta Izquierda: HABILIDADES */}
-      <div className="bg-neo-purple text-white px-6 md:px-8 py-4 md:py-6 border-b-2 md:border-b-0 md:border-r-2 border-black flex items-center justify-between md:justify-start gap-4 min-w-[180px] md:min-w-[200px]">
+      <div className="bg-[var(--c-surface-2)] text-[color:var(--c-text)] px-6 md:px-8 py-4 md:py-6 border-b-2 md:border-b-0 md:border-r-2 border-[color:var(--c-border)] flex items-center justify-between md:justify-start gap-4 min-w-[180px] md:min-w-[200px] group">
         <div>
           <span className="font-extrabold text-lg md:text-xl tracking-wider uppercase block">
             HABILIDADES
           </span>
-          <ArrowRight className="w-5 h-5 mt-1 stroke-[3]" />
+          <ArrowRight className="w-5 h-5 mt-1 stroke-[3] text-[color:var(--c-accent-text)] group-hover:translate-x-1.5 transition-transform duration-200" />
         </div>
       </div>
 
       {/* Lista de Tecnologías */}
-      <div className="flex-1 grid grid-cols-3 sm:grid-cols-6 divide-x-2 divide-y-2 sm:divide-y-0 divide-black">
-        {portfolioData.skills.map((skill) => (
+      <div className="flex-1 grid grid-cols-3 sm:grid-cols-6 divide-x-2 divide-y-2 sm:divide-y-0 divide-[color:var(--c-border)]">
+        {portfolioData.skills.map((skill, idx) => (
           <div
             key={skill.name}
-            className="p-4 md:p-6 flex flex-col items-center justify-center gap-2.5 bg-white hover:bg-neo-cream transition-colors group cursor-default"
+            className="p-4 md:p-6 bg-[var(--c-surface)] hover:bg-[var(--c-surface-2)] transition-colors group cursor-default"
           >
-            <div className="text-black group-hover:scale-110 transition-transform">
-              {renderSkillIcon(skill.icon)}
-            </div>
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-black text-center">
-              {skill.name}
-            </span>
+            <Reveal delayMs={idx * 55} className="flex flex-col items-center justify-center gap-2.5">
+              <div className="text-[color:var(--c-text)] group-hover:text-[color:var(--c-accent-text)] group-hover:-translate-y-1 group-hover:scale-110 transition-all duration-200">
+                {renderSkillIcon(skill.icon)}
+              </div>
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[color:var(--c-text)] text-center">
+                {skill.name}
+              </span>
+            </Reveal>
           </div>
         ))}
       </div>

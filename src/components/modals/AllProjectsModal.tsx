@@ -21,23 +21,23 @@ export const AllProjectsModal: React.FC<AllProjectsModalProps> = ({
   const githubLink = portfolioData.socials.find(s => s.platform === 'github')?.url || 'https://github.com';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-3 sm:p-4 animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-4 animate-backdrop-in">
       <div 
-        className="w-full max-w-4xl bg-white border-[3px] border-black shadow-neo-xl relative max-h-[92vh] flex flex-col"
+        className="w-full max-w-4xl bg-[var(--c-surface)] text-[color:var(--c-text)] border-[3px] border-[color:var(--c-border-strong)] shadow-neo-xl relative max-h-[92vh] flex flex-col animate-modal-in"
         role="dialog"
         aria-modal="true"
       >
         {/* Header estilo ventana retro */}
-        <div className="bg-neo-lime border-b-[3px] border-black p-3.5 sm:p-4 flex items-center justify-between">
+        <div className="bg-[var(--c-surface-2)] border-b-[3px] border-[color:var(--c-border)] p-3.5 sm:p-4 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <FolderGit2 className="w-5 h-5 text-black" />
-            <span className="font-mono font-bold text-sm sm:text-base uppercase tracking-wider text-black">
+            <FolderGit2 className="w-5 h-5 text-[color:var(--c-accent-text)]" />
+            <span className="font-mono font-bold text-sm sm:text-base uppercase tracking-wider text-[color:var(--c-text)]">
               TODOS LOS PROYECTOS ({portfolioData.projects.length})
             </span>
           </div>
           <button 
             onClick={onClose}
-            className="w-8 h-8 bg-white border-2 border-black shadow-neo-sm neo-btn flex items-center justify-center font-bold text-sm"
+            className="w-8 h-8 bg-[var(--c-surface)] text-[color:var(--c-text)] hover:bg-[var(--c-accent)] hover:text-[color:var(--c-accent-fg)] border-2 border-[color:var(--c-border-strong)] hover:border-stone-950 shadow-neo-sm neo-btn flex items-center justify-center font-bold text-sm"
             aria-label="Cerrar modal"
           >
             <X className="w-5 h-5" />
@@ -55,27 +55,27 @@ export const AllProjectsModal: React.FC<AllProjectsModalProps> = ({
               return (
                 <div 
                   key={project.id}
-                  className="border-2 border-black bg-white shadow-neo-sm p-4 sm:p-5 flex flex-col justify-between hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-neo transition-all group"
+                  className="border-2 border-[color:var(--c-border-strong)] hover:border-[color:var(--c-accent)] bg-[var(--c-surface-2)] shadow-neo-sm p-4 sm:p-5 flex flex-col justify-between neo-card-interactive group"
                 >
                   <div>
                     {/* Imagen de portada si existe */}
                     {coverImage && (
-                      <div className="w-full h-36 border-2 border-black mb-3 overflow-hidden bg-neo-cream">
+                      <div className="w-full h-36 border-2 border-[color:var(--c-border)] mb-3 overflow-hidden bg-[var(--c-canvas)]">
                         <img 
                           src={coverImage} 
                           alt={project.title} 
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       </div>
                     )}
 
                     {/* Título */}
-                    <h3 className="font-black text-lg uppercase tracking-tight text-black mb-1.5 flex items-center justify-between">
+                    <h3 className="font-black text-lg uppercase tracking-tight text-[color:var(--c-text)] mb-1.5 flex items-center justify-between">
                       <span>{project.title}</span>
                     </h3>
 
                     {/* Descripción breve */}
-                    <p className="font-mono text-xs text-gray-700 leading-relaxed mb-3">
+                    <p className="font-mono text-xs text-[color:var(--c-muted)] leading-relaxed mb-3">
                       {project.description}
                     </p>
 
@@ -84,7 +84,7 @@ export const AllProjectsModal: React.FC<AllProjectsModalProps> = ({
                       {project.tags.map((tag) => (
                         <span 
                           key={tag}
-                          className="border border-black px-2 py-0.5 text-[11px] font-mono font-bold bg-neo-cream shadow-[1px_1px_0px_#000]"
+                          className="border border-[color:var(--c-border-strong)] px-2 py-0.5 text-[11px] font-mono font-bold bg-[var(--c-surface)] text-[color:var(--c-text)] shadow-[1px_1px_0px_#070706]"
                         >
                           {tag}
                         </span>
@@ -93,13 +93,13 @@ export const AllProjectsModal: React.FC<AllProjectsModalProps> = ({
                   </div>
 
                   {/* Acciones */}
-                  <div className="pt-3 border-t-2 border-black flex items-center justify-between gap-2">
+                  <div className="pt-3 border-t-2 border-[color:var(--c-border)] flex items-center justify-between gap-2">
                     <button
                       onClick={() => {
                         onClose();
                         onSelectProject(project);
                       }}
-                      className="px-3 py-1.5 text-xs font-mono font-bold uppercase border-2 border-black bg-neo-lime shadow-neo-sm neo-btn inline-flex items-center gap-1.5"
+                      className="px-3 py-1.5 text-xs font-mono font-bold uppercase border-2 border-stone-950 bg-[var(--c-accent)] hover:bg-[var(--c-accent-hover)] text-[color:var(--c-accent-fg)] shadow-neo-sm neo-btn inline-flex items-center gap-1.5"
                     >
                       <span>Ver Detalles</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -112,7 +112,7 @@ export const AllProjectsModal: React.FC<AllProjectsModalProps> = ({
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label="Ver código en GitHub"
-                          className="w-8 h-8 bg-white border-2 border-black shadow-neo-sm neo-btn flex items-center justify-center hover:bg-gray-100"
+                          className="w-8 h-8 bg-[var(--c-surface)] text-[color:var(--c-text)] hover:bg-[var(--c-accent)] hover:text-[color:var(--c-accent-fg)] border-2 border-[color:var(--c-border-strong)] hover:border-stone-950 shadow-neo-sm neo-btn flex items-center justify-center"
                         >
                           <GithubIcon className="w-4 h-4" />
                         </a>
@@ -123,7 +123,7 @@ export const AllProjectsModal: React.FC<AllProjectsModalProps> = ({
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label="Ver demo en vivo"
-                          className="w-8 h-8 bg-white border-2 border-black shadow-neo-sm neo-btn flex items-center justify-center hover:bg-gray-100"
+                          className="w-8 h-8 bg-[var(--c-surface)] text-[color:var(--c-text)] hover:bg-[var(--c-accent)] hover:text-[color:var(--c-accent-fg)] border-2 border-[color:var(--c-border-strong)] hover:border-stone-950 shadow-neo-sm neo-btn flex items-center justify-center"
                         >
                           <ExternalLink className="w-4 h-4" />
                         </a>
@@ -136,16 +136,16 @@ export const AllProjectsModal: React.FC<AllProjectsModalProps> = ({
           </div>
 
           {/* Banner inferior para explorar más en GitHub */}
-          <div className="bg-neo-purple text-white border-2 border-black p-4 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-neo">
+          <div className="bg-[var(--c-surface-2)] text-[color:var(--c-text)] border-2 border-[color:var(--c-border-strong)] p-4 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-neo">
             <div>
               <p className="font-bold text-sm uppercase">¿Quieres ver más proyectos y código?</p>
-              <p className="font-mono text-xs text-purple-200">Visita mi perfil de GitHub con todos mis repositorios.</p>
+              <p className="font-mono text-xs text-[color:var(--c-muted)]">Visita mi perfil de GitHub con todos mis repositorios.</p>
             </div>
             <a
               href={sanitizeUrl(`${githubLink}?tab=repositories`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-white text-black font-mono font-bold text-xs uppercase px-4 py-2 border-2 border-black shadow-neo-sm neo-btn inline-flex items-center gap-2 shrink-0"
+              className="bg-[var(--c-accent)] hover:bg-[var(--c-accent-hover)] text-[color:var(--c-accent-fg)] font-mono font-bold text-xs uppercase px-4 py-2 border-2 border-stone-950 shadow-neo-sm neo-btn inline-flex items-center gap-2 shrink-0"
             >
               <span>Ver en GitHub</span>
               <GithubIcon className="w-3.5 h-3.5" />

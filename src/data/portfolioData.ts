@@ -1,15 +1,15 @@
 import { PortfolioData } from '../types/portfolio';
 
 export const portfolioData: PortfolioData = {
-  brand: 'JUAN DEV',
-  greeting: "¡HOLA, SOY JUAN! 👋",
+  brand: 'JUAN ESC',
+  greeting: "¡HOLA, SOY JUAN ESCUDERO! 👋",
   title: 'DESARROLLADOR DE SOFTWARE',
   subtitle: 'Construyo aplicaciones web escalables y transformo ideas en productos de alto impacto con código limpio y eficiente. \n Estudiante avanzado de Analista Programador Universitario UNLP',
   avatarUrl: '/perfil.jpg',
   resumeUrl: '/cv.pdf',
   statusBadge: {
     available: true,
-    text: 'DISPONIBLE PARA TRABAJAR'
+    text: 'DISPONIBLE'
   },
   codeSnippet: {
     language: 'typescript',
@@ -49,6 +49,35 @@ export const portfolioData: PortfolioData = {
   ],
   projects: [
     {
+      id: 'exoma-clinico',
+      title: 'EXOMA CLÍNICO',
+      images: [
+        '/projects/exomaclinico2.png',
+        '/projects/exomaclinico3.png',
+        '/projects/exomaclinico4.png'
+      ],
+      description: 'Sistema integral de coordinación de laboratorio genómico y análisis de estudios de exoma clínico.',
+      longDescription: 'Plataforma web multirol para la gestión completa del circuito de secuenciación de exoma clínico. Incluye módulos diferenciados para Personal Administrativo (presupuestos, cuotas, muestras, carga de secuencias ACTG y auditoría), Equipo Bioinformático (cola priorizada de casos urgentes, análisis de variantes por gen y carga de resultados), Médicos y Portal del Paciente (seguimiento de estudios, informes PDF, turnos y pagos), con verificación 2FA por dispositivo nuevo. Proyecto desarrollado bajo el marco de la materia final "Taller de Tecnologias de Producción de Software - Opción Requerimientos".',
+      tags: ['Flask', 'React', 'API REST', 'Spec Driven Development'],
+      githubUrl: 'https://github.com/JuanEsc17/TTPS-E',
+      liveUrl: 'https://ttps-exoma-frontend.onrender.com',
+      featured: true
+    },
+    {
+      id: 'sor-maria-ludovica',
+      title: 'SOR MARÍA LUDOVICA',
+      images: [
+        '/projects/sormarialudovica2.png',
+        '/projects/sormarialudovica1.png'
+      ],
+      description: 'Sistema de gestión de viandas y pedidos para el Servicio de Alimentación del Hospital Sor María Ludovica (Hospital de niños de La Plata).',
+      longDescription: 'Portal operativo desarrollado para el Servicio de Alimentación y Dietética del Hospital Sor María Ludovica (Hospital de niños de La Plata). Permite a los jefes de servicio declarar y gestionar pedidos nominados de viandas por sector (desayuno, almuerzo, merienda y cena) con control de cupos, horarios límite, precarga de plantillas previas, búsqueda de personal y acceso institucional con Google o credenciales. Proyecto desarrollado bajo el marco de la materia "Proyecto de Software".',
+      tags: ['Flask', 'Vue.js', 'OAuth Google'],
+      githubUrl: 'https://github.com/JuanEsc17/SorMariaLudovica',
+      liveUrl: 'https://grupo15.proyecto2026.linti.unlp.edu.ar/',
+      featured: true
+    },
+    {
       id: 'siempregym',
       title: 'SIEMPREGYM',
       images: [
@@ -67,7 +96,8 @@ export const portfolioData: PortfolioData = {
       title: 'WIKI NLP',
       images: [
         '/projects/wiki-nlp1.png',
-        '/projects/wiki-nlp2.png'
+        '/projects/wiki-nlp2.png',
+        '/projects/wiki-nlp3.png'
       ],
       description: 'Página estática con información de cada servicio desarrollado.',
       longDescription: 'Wiki donde muestra la información de cada servicio desarrollado dentro del proyecto de investigación "Uso de NLP, AI y LLMs a Textos Semiestructurados" dentro del centro LIFIA (Laboratorio de Investigación y Formación en Informática Avanzada).',
